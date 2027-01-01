@@ -8,6 +8,7 @@ use App\Services\Announcement\Controllers\AnnouncementController;
 use App\Services\Blotter\Controllers\BlotterController;
 use App\Services\Document\Controllers\DocumentController;
 use App\Services\Document\Controllers\FeeController;
+use App\Services\Report\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AnnouncementController::class, 'landing']);
@@ -30,6 +31,7 @@ Route::middleware(['auth', Role::class.':admin'])->group(function () {
     Route::delete('/staff/{id}', [StaffController::class, 'destroy']);
     Route::get('/fees', [FeeController::class, 'index']);
     Route::post('/fees', [FeeController::class, 'store']);
+    Route::get('/reports', [ReportController::class, 'index']);
 });
 
 Route::middleware(['auth', Role::class.':resident'])->group(function () {
