@@ -16,3 +16,9 @@ Route::middleware('auth')->group(function () {
     Route::inertia('/dashboard', 'Dashboard')->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout']);
 });
+
+Route::middleware(['auth', App\Http\Middleware\Role::class.':admin'])->group(function () {
+    Route::get('/staff', [App\Services\Account\Controllers\StaffController::class, 'index']);
+    Route::post('/staff', [App\Services\Account\Controllers\StaffController::class, 'store']);
+    Route::delete('/staff/{id}', [App\Services\Account\Controllers\StaffController::class, 'destroy']);
+});

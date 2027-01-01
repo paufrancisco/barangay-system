@@ -14,4 +14,14 @@ class AccountRepository
 
         return $user;
     }
+
+    public function staff()
+    {
+        return User::where('role', 'staff')->orderBy('name')->get(['id', 'name', 'email']);
+    }
+
+    public function deleteStaff(int $id): void
+    {
+        User::where('role', 'staff')->findOrFail($id)->delete();
+    }
 }
