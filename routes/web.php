@@ -6,6 +6,7 @@ use App\Services\Account\Controllers\ResidentController;
 use App\Services\Account\Controllers\StaffController;
 use App\Services\Announcement\Controllers\AnnouncementController;
 use App\Services\Blotter\Controllers\BlotterController;
+use App\Services\Contact\Controllers\ContactController;
 use App\Services\Document\Controllers\DocumentController;
 use App\Services\Document\Controllers\FeeController;
 use App\Services\Log\Controllers\LogController;
@@ -13,6 +14,7 @@ use App\Services\Report\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AnnouncementController::class, 'landing']);
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:3,1,contact');
 
 Route::middleware('guest')->group(function () {
     Route::inertia('/login', 'Auth/Login')->name('login');
@@ -78,4 +80,9 @@ Route::controller(AnnouncementController::class)->middleware(['auth', Role::clas
     Route::get('/announcements', 'index');
     Route::post('/announcements', 'store');
     Route::delete('/announcements/{id}', 'destroy');
+});
+
+Route::controller(ContactController::class)->middleware(['auth', Role::class.':staff'])->group(function () {
+    Route::get('/messages', 'index');
+    Route::post('/messages/{id}/read', 'read');
 });

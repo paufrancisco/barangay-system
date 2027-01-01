@@ -19,6 +19,7 @@ class LogActivity
         'POST blotter-cases/{id}' => 'Updated blotter case',
         'POST announcements' => 'Posted announcement',
         'DELETE announcements/{id}' => 'Deleted announcement',
+        'POST messages/{id}/read' => 'Read contact message',
     ];
 
     public function __construct(private LogRepository $logs) {}

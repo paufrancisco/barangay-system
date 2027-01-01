@@ -1,7 +1,10 @@
 <script setup>
-import { Link } from '@inertiajs/vue3'
+import { Link, useForm } from '@inertiajs/vue3'
 
 defineProps({ announcements: Array })
+
+const form = useForm({ name: '', contact: '', message: '' })
+const send = () => form.post('/contact', { preserveScroll: true, onSuccess: () => form.reset() })
 
 const nav = [['Home', 'home'], ['Services', 'services'], ['How It Works', 'how'], ['FAQ', 'faq'], ['Contact Us', 'contact']]
 const cards = [['📄 Barangay Clearance', 'Ready for pickup'], ['🔔 New request', 'Certificate of Indigency'], ['📢 Announcement', 'Community clean-up'], ['🛡️ Blotter case', 'Settled']]
@@ -107,6 +110,18 @@ const faqs = [
                 <h2 class="text-xl font-bold">Urgent concerns</h2>
                 <p class="mt-2">Call 911 for emergencies.</p>
             </div>
+            <form class="rounded-2xl bg-white p-6 shadow-sm md:col-span-2" @submit.prevent="send">
+                <h2 class="text-xl font-bold">Send us a message</h2>
+                <div class="mt-3 grid gap-x-4 md:grid-cols-2">
+                    <input v-model="form.name" class="field" placeholder="Full name" maxlength="100" required>
+                    <input v-model="form.contact" class="field" placeholder="Contact number or email" maxlength="100" required>
+                </div>
+                <textarea v-model="form.message" class="field" rows="4" placeholder="Your message" maxlength="1000" required></textarea>
+                <p v-for="error in form.errors" :key="error" class="mb-3 text-sm text-red-600">{{ error }}</p>
+                <p v-if="form.wasSuccessful" class="mb-3 text-sm text-green-700">Your message has been sent.</p>
+                <p class="mb-3 text-xs text-slate-500">Your details are used only to respond to your message.</p>
+                <button class="btn" :disabled="form.processing">Send</button>
+            </form>
         </section>
     </main>
 
