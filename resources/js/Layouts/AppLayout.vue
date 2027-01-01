@@ -3,8 +3,8 @@ import { computed } from 'vue'
 import { Link, router, usePage } from '@inertiajs/vue3'
 
 const menus = {
-    resident: [['Request Document'], ['File Blotter'], ['My Requests']],
-    staff: [['Verify Residents', '/residents'], ['Document Requests'], ['Blotter Cases'], ['GCash QR'], ['Announcements']],
+    resident: [['My Documents', '/requests'], ['File Blotter']],
+    staff: [['Verify Residents', '/residents'], ['Document Requests', '/documents'], ['Blotter Cases'], ['GCash QR', '/gcash'], ['Announcements']],
     admin: [['Staff Accounts', '/staff'], ['Fees'], ['Reports'], ['Activity Logs']]
 }
 const user = computed(() => usePage().props.user)

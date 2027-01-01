@@ -33,3 +33,19 @@ Route::middleware(['auth', App\Http\Middleware\Role::class.':staff'])->group(fun
     Route::post('/residents/{id}/approve', [App\Services\Account\Controllers\ResidentController::class, 'approve']);
     Route::post('/residents/{id}/reject', [App\Services\Account\Controllers\ResidentController::class, 'reject']);
 });
+
+Route::controller(App\Services\Document\Controllers\DocumentController::class)->middleware('auth')->group(function () {
+    Route::get('/gcash/qr', 'qr');
+    Route::middleware(App\Http\Middleware\Role::class.':resident')->group(function () {
+        Route::get('/requests', 'mine');
+        Route::post('/requests', 'store');
+        Route::post('/requests/{id}/pay', 'pay');
+    });
+    Route::middleware(App\Http\Middleware\Role::class.':staff')->group(function () {
+        Route::get('/documents', 'index');
+        Route::post('/documents/{id}/{action}', 'act');
+        Route::get('/documents/{id}/receipt', 'receipt');
+        Route::get('/gcash', 'gcash');
+        Route::post('/gcash', 'saveQr');
+    });
+});
