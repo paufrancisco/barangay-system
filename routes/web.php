@@ -49,3 +49,14 @@ Route::controller(App\Services\Document\Controllers\DocumentController::class)->
         Route::post('/gcash', 'saveQr');
     });
 });
+
+Route::controller(App\Services\Blotter\Controllers\BlotterController::class)->middleware('auth')->group(function () {
+    Route::middleware(App\Http\Middleware\Role::class.':resident')->group(function () {
+        Route::get('/blotter', 'mine');
+        Route::post('/blotter', 'store');
+    });
+    Route::middleware(App\Http\Middleware\Role::class.':staff')->group(function () {
+        Route::get('/blotter-cases', 'index');
+        Route::post('/blotter-cases/{id}', 'update');
+    });
+});
