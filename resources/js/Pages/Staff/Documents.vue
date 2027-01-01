@@ -2,7 +2,7 @@
 import { router, usePage } from '@inertiajs/vue3'
 import AppLayout from '../../Layouts/AppLayout.vue'
 
-defineProps({ requests: Array })
+const props = defineProps({ requests: Array, fees: [Object, Array] })
 
 const page = usePage()
 const actions = {
@@ -16,7 +16,7 @@ const actions = {
 const act = (item, [action, label]) => {
     const data = {}
     if (action === 'set_fee') {
-        data.fee = prompt('Fee in pesos (0 if free)')
+        data.fee = prompt('Fee in pesos (0 if free)', props.fees[item.type] ?? '')
     } else if (action === 'reject' || action === 'bad_receipt') {
         data.remarks = prompt('Reason')
     } else if (!confirm(`${label}: ${item.reference}?`)) {

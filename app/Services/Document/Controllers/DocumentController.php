@@ -4,6 +4,7 @@ namespace App\Services\Document\Controllers;
 
 use App\Services\Document\DocumentRequest;
 use App\Services\Document\Repository\DocumentRepository;
+use App\Services\Document\Repository\FeeRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -11,7 +12,7 @@ use Inertia\Inertia;
 
 class DocumentController
 {
-    public function __construct(private DocumentRepository $documents) {}
+    public function __construct(private DocumentRepository $documents, private FeeRepository $fees) {}
 
     public function mine(Request $request)
     {
@@ -45,7 +46,7 @@ class DocumentController
 
     public function index()
     {
-        return Inertia::render('Staff/Documents', ['requests' => $this->documents->all()]);
+        return Inertia::render('Staff/Documents', ['requests' => $this->documents->all(), 'fees' => $this->fees->all()]);
     }
 
     public function act(Request $request, int $id, string $action)
