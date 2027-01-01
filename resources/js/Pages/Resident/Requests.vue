@@ -31,7 +31,7 @@ const pay = id => router.post(`/requests/${id}/pay`, payment(id))
             <p class="text-sm text-slate-500">{{ item.reference }} · {{ item.purpose }}<span v-if="item.fee !== null"> · ₱{{ item.fee }}</span></p>
             <p v-if="item.remarks" class="text-sm text-red-600">{{ item.remarks }}</p>
             <form v-if="item.status === 'For Payment'" class="mt-3 max-w-xs" @submit.prevent="pay(item.id)">
-                <img src="/gcash/qr" alt="GCash QR code is not available yet. You may pay in cash at the barangay hall." class="mb-3 w-full">
+                <img :src="'/gcash/qr'" alt="GCash QR code is not available yet. You may pay in cash at the barangay hall." class="mb-3 w-full">
                 <input v-model="payment(item.id).gcash_ref" class="field" placeholder="13-digit GCash reference no." required>
                 <input type="file" accept="image/*" class="field" required @change="payment(item.id).receipt = $event.target.files[0]">
                 <button class="btn">Send Receipt</button>
