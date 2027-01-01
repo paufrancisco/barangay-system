@@ -11,7 +11,7 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'user' => $request->user()?->only('name', 'role', 'verified_at'),
+            'user' => $request->user() ? [...$request->user()->only('name', 'role', 'verified_at'), 'id_uploaded' => (bool) $request->user()->id_path] : null,
         ];
     }
 }

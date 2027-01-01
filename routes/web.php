@@ -22,3 +22,14 @@ Route::middleware(['auth', App\Http\Middleware\Role::class.':admin'])->group(fun
     Route::post('/staff', [App\Services\Account\Controllers\StaffController::class, 'store']);
     Route::delete('/staff/{id}', [App\Services\Account\Controllers\StaffController::class, 'destroy']);
 });
+
+Route::middleware(['auth', App\Http\Middleware\Role::class.':resident'])->group(function () {
+    Route::post('/verification', [App\Services\Account\Controllers\ResidentController::class, 'upload']);
+});
+
+Route::middleware(['auth', App\Http\Middleware\Role::class.':staff'])->group(function () {
+    Route::get('/residents', [App\Services\Account\Controllers\ResidentController::class, 'index']);
+    Route::get('/residents/{id}/id', [App\Services\Account\Controllers\ResidentController::class, 'showId']);
+    Route::post('/residents/{id}/approve', [App\Services\Account\Controllers\ResidentController::class, 'approve']);
+    Route::post('/residents/{id}/reject', [App\Services\Account\Controllers\ResidentController::class, 'reject']);
+});
