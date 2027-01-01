@@ -4,7 +4,7 @@ import { Link, router, usePage } from '@inertiajs/vue3'
 
 const menus = {
     resident: [['My Documents', '/requests'], ['File Blotter', '/blotter']],
-    staff: [['Verify Residents', '/residents'], ['Document Requests', '/documents'], ['Blotter Cases', '/blotter-cases'], ['GCash QR', '/gcash'], ['Announcements']],
+    staff: [['Verify Residents', '/residents'], ['Document Requests', '/documents'], ['Blotter Cases', '/blotter-cases'], ['GCash QR', '/gcash'], ['Announcements', '/announcements']],
     admin: [['Staff Accounts', '/staff'], ['Fees'], ['Reports'], ['Activity Logs']]
 }
 const user = computed(() => usePage().props.user)

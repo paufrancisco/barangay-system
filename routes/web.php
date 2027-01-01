@@ -3,7 +3,7 @@
 use App\Services\Account\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Landing');
+Route::get('/', [App\Services\Announcement\Controllers\AnnouncementController::class, 'landing']);
 
 Route::middleware('guest')->group(function () {
     Route::inertia('/login', 'Auth/Login')->name('login');
@@ -59,4 +59,10 @@ Route::controller(App\Services\Blotter\Controllers\BlotterController::class)->mi
         Route::get('/blotter-cases', 'index');
         Route::post('/blotter-cases/{id}', 'update');
     });
+});
+
+Route::controller(App\Services\Announcement\Controllers\AnnouncementController::class)->middleware(['auth', App\Http\Middleware\Role::class.':staff'])->group(function () {
+    Route::get('/announcements', 'index');
+    Route::post('/announcements', 'store');
+    Route::delete('/announcements/{id}', 'destroy');
 });

@@ -1,6 +1,8 @@
 <script setup>
 import { Link } from '@inertiajs/vue3'
 
+defineProps({ announcements: Array })
+
 const nav = [['Home', 'home'], ['Services', 'services'], ['How It Works', 'how'], ['FAQ', 'faq'], ['Contact Us', 'contact']]
 const cards = [['📄 Barangay Clearance', 'Ready for pickup'], ['🔔 New request', 'Certificate of Indigency'], ['📢 Announcement', 'Community clean-up'], ['🛡️ Blotter case', 'Settled']]
 const services = [
@@ -76,6 +78,15 @@ const faqs = [
                     <p class="font-semibold text-green-900">{{ title }}</p>
                     <p class="text-xs text-slate-500">{{ text }}</p>
                 </div>
+            </div>
+        </section>
+
+        <section id="announcements">
+            <h2 class="text-3xl font-extrabold text-green-950">Announcements</h2>
+            <p v-if="!announcements.length" class="mt-3 text-slate-600">No announcements yet.</p>
+            <div v-for="item in announcements" :key="item.id" class="mt-3 rounded-xl bg-white p-4 shadow-sm">
+                <h3 class="font-bold">{{ item.title }}</h3>
+                <p class="whitespace-pre-line text-slate-600">{{ item.body }}</p>
             </div>
         </section>
 
