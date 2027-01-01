@@ -20,6 +20,6 @@ const form = useForm(Object.fromEntries(fields.map(([key]) => [key, ''])))
         </label>
         <p v-for="error in form.errors" :key="error" class="mb-3 text-sm text-red-600">{{ error }}</p>
         <button class="btn" :disabled="form.processing">Register</button>
-        <Link href="/login" class="mt-3 block text-center text-sm text-blue-900">I already have an account</Link>
+        <Link href="/login" class="mt-3 block text-center text-sm text-green-900">I already have an account</Link>
     </form>
 </template>

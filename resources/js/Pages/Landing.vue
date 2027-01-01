@@ -23,22 +23,22 @@ const faqs = [
 </script>
 
 <template>
-    <div id="home" class="bg-linear-to-br from-blue-950 via-blue-900 to-blue-700 text-white">
+    <div id="home" class="bg-linear-to-br from-green-200 via-green-100 to-lime-50 text-green-950">
         <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5">
             <span class="text-xl font-extrabold">SALITRAN IV</span>
             <div class="flex flex-wrap gap-6 text-sm font-semibold">
-                <a v-for="[label, id] in nav" :key="id" :href="`#${id}`" class="hover:text-yellow-300">{{ label }}</a>
+                <a v-for="[label, id] in nav" :key="id" :href="`#${id}`" class="hover:text-green-600">{{ label }}</a>
             </div>
-            <Link href="/login" class="rounded-full bg-linear-to-r from-blue-950 to-red-600 px-6 py-3 text-sm font-bold">LOGIN</Link>
+            <Link href="/login" class="rounded-full bg-green-700 text-white px-6 py-3 text-sm font-bold">LOGIN</Link>
         </nav>
 
         <header class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 md:grid-cols-2">
             <div>
-                <h1 class="text-5xl font-extrabold leading-tight">Serving Salitran IV Through <span class="text-yellow-400">Digital Governance</span></h1>
-                <p class="mt-5 text-lg text-blue-100">Request documents, file reports and follow their status online. City of Dasmariñas, Cavite.</p>
+                <h1 class="text-5xl font-extrabold leading-tight">Serving Salitran IV Through <span class="text-green-600">Digital Governance</span></h1>
+                <p class="mt-5 text-lg text-green-800">Request documents, file reports and follow their status online. City of Dasmariñas, Cavite.</p>
                 <div class="mt-8 flex gap-4">
-                    <Link href="/register" class="rounded-full bg-linear-to-r from-blue-950 to-red-600 px-7 py-3 font-bold">GET STARTED →</Link>
-                    <a href="#services" class="rounded-full border-2 border-white/70 px-7 py-3 font-bold">Explore Services</a>
+                    <Link href="/register" class="rounded-full bg-green-700 text-white px-7 py-3 font-bold">GET STARTED →</Link>
+                    <a href="#services" class="rounded-full border-2 border-green-700 px-7 py-3 font-bold">Explore Services</a>
                 </div>
             </div>
             <div class="grid grid-cols-2 gap-4">
@@ -53,7 +53,7 @@ const faqs = [
 
     <main class="mx-auto max-w-6xl space-y-16 px-4 py-12">
         <section id="services">
-            <h2 class="text-3xl font-extrabold text-blue-950">What you can request</h2>
+            <h2 class="text-3xl font-extrabold text-green-950">What you can request</h2>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div v-for="[title, text] in services" :key="title" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <h3 class="font-bold">{{ title }}</h3>
@@ -63,24 +63,24 @@ const faqs = [
         </section>
 
         <section id="how">
-            <h2 class="text-3xl font-extrabold text-blue-950">Four steps to your document</h2>
+            <h2 class="text-3xl font-extrabold text-green-950">Four steps to your document</h2>
             <div class="mt-6 grid gap-4 md:grid-cols-4">
-                <div v-for="([title, text], index) in steps" :key="title" class="rounded-2xl bg-blue-50 p-5">
-                    <p class="text-3xl font-extrabold text-blue-900">{{ index + 1 }}</p>
+                <div v-for="([title, text], index) in steps" :key="title" class="rounded-2xl bg-green-50 p-5">
+                    <p class="text-3xl font-extrabold text-green-900">{{ index + 1 }}</p>
                     <h3 class="font-bold">{{ title }}</h3>
                     <p class="text-sm text-slate-600">{{ text }}</p>
                 </div>
             </div>
             <div class="mt-6 grid gap-3 md:grid-cols-5">
                 <div v-for="[title, text] in statuses" :key="title" class="rounded-xl bg-white p-3 shadow-sm">
-                    <p class="font-semibold text-blue-900">{{ title }}</p>
+                    <p class="font-semibold text-green-900">{{ title }}</p>
                     <p class="text-xs text-slate-500">{{ text }}</p>
                 </div>
             </div>
         </section>
 
         <section id="faq">
-            <h2 class="text-3xl font-extrabold text-blue-950">Good to know</h2>
+            <h2 class="text-3xl font-extrabold text-green-950">Good to know</h2>
             <details v-for="[question, answer] in faqs" :key="question" class="mt-3 rounded-xl bg-white p-4 shadow-sm">
                 <summary class="cursor-pointer font-semibold">{{ question }}</summary>
                 <p class="mt-2 text-slate-600">{{ answer }}</p>
@@ -99,7 +99,7 @@ const faqs = [
         </section>
     </main>
 
-    <footer class="bg-blue-950 py-8 text-center text-sm text-blue-200">
+    <footer class="bg-green-950 py-8 text-center text-sm text-green-200">
         Barangay Salitran IV. Personal data is handled under the Data Privacy Act of 2012.
     </footer>
 </template>

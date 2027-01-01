@@ -9,4 +9,4 @@
 }
 
 .field { @apply mt-1 mb-3 w-full rounded border border-slate-300 bg-white px-3 py-2; }
-.btn { @apply w-full rounded bg-blue-900 px-4 py-2 font-semibold text-white; }
+.btn { @apply w-full rounded bg-green-900 px-4 py-2 font-semibold text-white; }

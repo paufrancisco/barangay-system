@@ -11,6 +11,6 @@ const form = useForm({ email: '', password: '' })
         <label>Password<input v-model="form.password" type="password" class="field" required></label>
         <p v-for="error in form.errors" :key="error" class="mb-3 text-sm text-red-600">{{ error }}</p>
         <button class="btn" :disabled="form.processing">Login</button>
-        <Link href="/register" class="mt-3 block text-center text-sm text-blue-900">Create an account</Link>
+        <Link href="/register" class="mt-3 block text-center text-sm text-green-900">Create an account</Link>
     </form>
 </template>
